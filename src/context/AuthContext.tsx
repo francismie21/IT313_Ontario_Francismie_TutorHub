@@ -5,7 +5,12 @@ type AuthValue={user:User;loading:boolean;login:(e:string,p:string)=>Promise<voi
 const AuthContext=createContext<AuthValue|undefined>(undefined);
 export function AuthProvider({children}:{children:React.ReactNode}){
  const [user,setUser]=useState<User>(null);const [loading,setLoading]=useState(true);
- useEffect(()=>{getCurrentUser().then(setUser).finally(()=>setLoading(false));},[]);
+useEffect(() => {
+  getCurrentUser()
+    .then(setUser)
+    .catch(() => setUser(null))
+    .finally(() => setLoading(false));
+}, []);
  const value=useMemo<AuthValue>(()=>({user,loading,login:async(e,p)=>setUser(await signIn(e,p)),register:async(e,p)=>setUser(await signUp(e,p)),logout:async()=>{await signOut();setUser(null);}}),[user,loading]);
  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
