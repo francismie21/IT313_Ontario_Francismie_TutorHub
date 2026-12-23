@@ -1,0 +1,60 @@
+{
+  "expo": {
+    "name": "TutorHub",
+    "slug": "it313-ontario-francismie-tutorhub",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "backgroundColor": "#11164D",
+      "resizeMode": "contain",
+      "image": "./assets/splash.png",
+      "imageWidth": 220
+    },
+    "android": {
+      "package": "com.ontariofrancismie.tutorhub",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.RECORD_AUDIO"
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#11164D"
+      }
+    },
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "TutorHub uses the camera when you choose to take a profile photo.",
+        "NSLocationWhenInUseUsageDescription": "TutorHub uses your location only when you check in to a booked tutoring session.",
+        "NSPhotoLibraryUsageDescription": "TutorHub lets you choose a profile photo from your photo library."
+      },
+      "bundleIdentifier": "com.ontariofrancismie.tutorhub"
+    },
+    "plugins": [
+      "expo-image-picker",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow TutorHub to check you in near your tutoring room."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "defaultChannel": "default"
+        }
+      ]
+    ],
+    "icon": "./assets/icon.png",
+    "extra": {
+      "eas": {
+        "projectId": "ab756895-4873-421b-830e-6e956a71a553"
+      }
+    }
+  }
+}
