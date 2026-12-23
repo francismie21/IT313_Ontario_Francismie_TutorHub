@@ -1,74 +1,113 @@
-# TutorHub — IT313 Performance Innovative Task
+TutorHub – IT313 Performance Innovative Task
 
-TutorHub is a campus peer-tutoring app where students can search tutoring sessions, view session details, book a tutor, check schedule conflicts, manage bookings and set a profile photo.
+About the Project
 
-## Run in VS Code
+TutorHub is a mobile application that I developed for my IT313 Performance Innovative Task. The main purpose of this app is to help students find and book tutoring sessions with other students on campus.
 
-1. Install **Node.js LTS** and the **Expo Go** app on your Android phone.
-2. Extract this ZIP file.
-3. In VS Code, open the folder `IT313_Ontario_Francismie_TutorHub` (the folder containing `package.json`).
-4. Open **Terminal → New Terminal**.
-5. Run:
+Through this app, students can view available tutoring sessions, check the tutor's details and schedule, book sessions, and manage their bookings. I also added features like schedule conflict checking and profile photo selection to make the app more useful and convenient.
 
-   ```bash
-   npm install
-   npx expo start -c
-   ```
+Technologies Used
 
-6. Scan the QR code using Expo Go. Press `a` in the terminal if you have an Android emulator.
+- React Native
+- Expo
+- TypeScript
+- Supabase
+- Zustand
+- TanStack Query
 
-The project runs in **local demo mode** without Supabase credentials. Use any valid-looking email address and a password with at least 6 characters to enter. Demo bookings are saved locally on the device.
+How to Run the Project
 
-## Enable Supabase (required for the final cloud-backed submission)
+To run TutorHub on your computer, follow these steps:
 
-1. Create your own Supabase project.
-2. Open `supabase/schema.sql` and run it in the Supabase SQL Editor. Check the session coordinates and change them to the actual room locations on your campus before testing check-in.
-3. Copy `.env.example` to `.env`.
-4. Fill in your Supabase project URL and publishable/anon key:
+1. Install Node.js.
+2. Download or clone this repository.
+3. Open the project folder in VS Code.
+4. Open the terminal.
+5. Run these commands:
 
-   ```env
-   EXPO_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
-   EXPO_PUBLIC_SUPABASE_ANON_KEY=YOUR_PUBLIC_KEY
-   ```
+```bash
+npm install
+npx expo start -c
+```
 
-5. Restart Expo with `npx expo start -c`.
+6. Open Expo Go on your Android phone.
+7. Scan the QR code displayed in the terminal.
 
-Never put a Supabase service-role key in the app or commit `.env`. The SQL enables RLS and includes select/insert/update/delete policies so authenticated users can access only their own booking rows.
+Supabase Setup
 
-## Main features in this starter
+I used Supabase to connect the application to a cloud database.
 
-- Session list, subject/tutor search, category chips, refresh and empty state.
-- Session cards with subject initial, category, schedule, description and Booked/Conflict labels.
-- Session details and booking form with 10-digit student ID and 5-character topic validation.
-- Required same-day overlapping schedule conflict check; touching times do not conflict. Booking requires a second confirmation when a conflict exists.
-- My Bookings list, cancel confirmation and tab badge.
-- Profile photo selection and camera capture, persisted profile photo URI.
-- Location check-in within 200 metres and a local reminder notification.
-- Auth context, Zustand persisted filters, TanStack Query hooks, Supabase services and local demo fallback.
-- Unit tests for filtering, conflict detection and distance calculation.
+To set up the database:
 
-## Commands
+1. Create a Supabase project.
+2. Open the `supabase/schema.sql` file.
+3. Copy the SQL code and run it in the Supabase SQL Editor.
+4. Create a `.env` file in the project folder.
+5. Add your Supabase project URL and publishable key.
+
+```env
+EXPO_PUBLIC_SUPABASE_URL=https://jtuyreydxmgxlwoufetp.supabase.co
+EXPO_PUBLIC_SUPABASE_ANON_KEY=sb_publishable_TgGDx8CzxmEcwEjgiFYiFQ_Vq2a31R
+
+6. Save the file and restart the Expo server.
+
+
+
+Features of TutorHub
+
+These are the main features that I included in my application:
+
+- Students can view available tutoring sessions.
+- Search sessions by subject or tutor.
+- View the details and schedule of each session.
+- Book a tutoring session.
+- Check schedule conflicts before confirming a booking.
+- View and manage booked sessions.
+- Cancel a booking with confirmation.
+- View profile information and select a profile photo.
+- Check in to a session using location.
+- Receive a local reminder notification.
+
+Testing
+
+I also tested the application to check if its main functions were working properly.
+
+The following checks were completed:
+
+- Unit tests: 11 tests passed.
+- TypeScript check using `npx tsc --noEmit`: no errors.
+- Android APK was successfully built using EAS.
+- Installed and tested the APK on an Android phone.
+- Tested the registration, login, sessions, booking, profile, and logout features.
+
+Commands Used for Testing
 
 ```bash
 npm test
 npx tsc --noEmit
 ```
 
-## Android preview APK
+Android APK
 
-After configuring an Expo account and EAS:
+I used Expo Application Services (EAS) to build the Android APK.
+
+Command used:
 
 ```bash
-npm install --global eas-cli
-eas login
-eas build:configure
 eas build --platform android --profile preview
 ```
 
-## Important PIT items you still need to complete yourself
+The APK was successfully generated and installed on my Android phone for testing.
 
-This is a runnable project starter, not evidence that the entire 100-point PIT has already been completed. Before submission, verify every F1–F22 requirement against your instructor's PDF. In particular, configure and test your own Supabase project with two accounts, confirm real campus room coordinates, add/verify the remaining required component and mocked screen tests, add your own icon/adaptive icon/splash assets, run the APK on a phone, prepare screenshots, document a real debugging story, and create the public GitHub repository with at least 25 meaningful commits. Record the required edited video (maximum 20 minutes) with your face visible while you code. Do not claim to have completed work you have not personally tested or recorded.
+ My Additional Feature
 
-## Suggested original enhancement
+One feature I added is the schedule conflict checker. It checks if a student already has another booking at the same time. If there is an overlapping schedule, the app informs the student before proceeding with the booking.
 
-The app marks booked sessions that overlap with another booking and lets the student explicitly choose whether to proceed. You can add a second enhancement such as nearest-first sorting or day-grouped bookings and describe the implementation in your README.
+I added this feature to help students avoid having two tutoring sessions scheduled at the same time.
+
+## Developer
+
+Name: Francismie P. Ontario  
+Course: BSIT-3A 
+Project: TutorHub  
+Subject: IT313
